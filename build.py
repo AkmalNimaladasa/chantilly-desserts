@@ -7,7 +7,7 @@ ig = "https://www.instagram.com/chantilly_desserts"
 pages = [("Home", "/"), ("Desserts", "/desserts/"), ("Dessert Carts", "/dessert-carts/"), ("Weddings", "/weddings/"), ("Contact", "/contact/")]
 posts = [
     ("p/DcGd6vujTyU", "Wedding dessert experiences"),
-    ("reel/DVsgWfljGqQ", "Knafeh on Wheels"),
+    ("reel/DVsgWfljGqQ", "Inside the live knafeh cart"),
     ("reel/DUhzpgXiBo7", "Chantilly serving guests"),
     ("p/DfpchBEDkWu", "A celebration cake topped with strawberries"),
     ("reel/DfCn0nqTi5p", "Dessert cups topped with pistachios"),
@@ -23,10 +23,10 @@ posts = [
 def image(n, eager=False):
     if n is None:
         return ""
+    loading = ' fetchpriority="high"' if eager else ' loading="lazy"'
     if isinstance(n, tuple):
         filename, alt = n
-        return f'<img src="/assets/{escape(filename)}.webp" alt="{escape(alt)}" loading="lazy">'
-    loading = ' fetchpriority="high"' if eager else ' loading="lazy"'
+        return f'<img src="/assets/{escape(filename)}.webp" alt="{escape(alt)}"{loading}>'
     return f'<img src="/assets/chantilly-{n}.webp" alt="{posts[n-1][1]}"{loading}>'
 
 def button(label, url, style=""):
@@ -35,8 +35,9 @@ def button(label, url, style=""):
 def lead(topic):
     return f"/contact/?interest={topic}#enquiry"
 
-def hero(label, title, accent, desc, n, actions):
-    return f'''<section class="hero sub{' text-hero' if n is None else ''}">{image(n, True)}
+def hero(label, title, accent, desc, n, actions, style=""):
+    classes = " ".join(filter(None, ("hero sub", "text-hero" if n is None else "", style)))
+    return f'''<section class="{classes}">{image(n, True)}
     <div class="hero-copy"><p class="eyebrow">{label}</p><h1>{title}<br><em>{accent}</em></h1><p>{desc}</p>
     <div class="actions">{actions}</div></div></section>'''
 
@@ -112,8 +113,8 @@ save("Halal desserts in Colombo", "/", "Cheesecakes, knafeh, interactive dessert
 {video_hero("COLOMBO, SRI LANKA · HALAL DESSERTS", "Not your average", "dessert.", "Cheesecakes, golden knafeh and live dessert carts for celebrations across Colombo.", button("Explore desserts", "/desserts/") + button("Order on Uber Eats", uber, "light"), [5, 7, 10])}
 <ul class="highlights"><li>Halal desserts</li><li>Interactive dessert carts</li><li>Wedding favors</li><li>Order on WhatsApp</li></ul>
 <section class="wrap collection">{section_head("THE CHANTILLY MENU", "What are you craving?", "From cheesecake jars to knafeh for the table.")}
-{cards([(5,"Cheesecakes & desserts","Explore jars, cakes and treats to share.","See desserts","/desserts/"),(3,"Knafeh on Wheels","Bring a live dessert cart to your celebration.","Explore carts","/dessert-carts/"),(8,"Wedding favors","Give your guests something sweet to take home.","Explore weddings","/weddings/")])}</section>
-{feature(11,"DESSERT CARTS","A dessert worth gathering around.","Give guests a front-row seat as dessert is served. Tell us about your venue, date and guest count to plan a cart for your celebration.","Plan a dessert cart",lead("Dessert+Carts"),"dark")}
+{cards([(5,"Cheesecakes & desserts","Explore jars, cakes and treats to share.","See desserts","/desserts/"),(("live-knafeh-closeup","Knafeh squares finished with pistachios and rose petals"),"Live Knafeh Cart","Bring a live dessert cart to your celebration.","Explore carts","/dessert-carts/"),(8,"Wedding favors","Give your guests something sweet to take home.","Explore weddings","/weddings/")])}</section>
+{feature(("chantilly-11","Close-up of a knafeh slice topped with pistachios and rose petals"),"DESSERT CARTS","A dessert worth gathering around.","Give guests a front-row seat as dessert is served. Tell us about your venue, date and guest count to plan a cart for your celebration.","Plan a dessert cart",lead("Dessert+Carts"),"dark")}
 <section class="wrap moments">{section_head("FROM OUR INSTAGRAM","A closer look at Chantilly","See the cakes, carts and celebrations behind the menu.")}{gallery([4,7,9,6,10,12])}<div class="actions">{button("Follow @chantilly_desserts",ig+"/","outline")}</div></section>
 <section class="closing"><h2>Something sweet for your plans?</h2><div class="actions">{button("Enquire on WhatsApp","/contact/#enquiry")}{button("Order on Uber Eats",uber,"outline")}</div></section>''')
 
@@ -131,10 +132,10 @@ save("Desserts", "/desserts/", "Explore Chantilly’s knafeh, cheesecake jars, b
 </section>''')
 
 save("Dessert Carts", "/dessert-carts/", "Book an interactive Chantilly dessert cart for an event in Colombo.", f'''
-{hero("LIVE DESSERT SERVICE","Knafeh","on wheels.","An interactive dessert cart for weddings, parties and events in Colombo.",2,button("Enquire about a cart",lead("Dessert+Carts")))}
+{hero("LIVE DESSERT SERVICE","Live knafeh","at your celebration.","An interactive dessert cart for weddings, parties and events in Colombo.",("live-knafeh-cart","Chantilly’s white dessert cart set up to serve knafeh"),button("Enquire about a cart",lead("Dessert+Carts")),"cart-hero")}
 {feature(None,"FOR YOUR EVENT","Dessert, served in front of your guests.","Share the date, venue and guest count. We’ll discuss what to serve and how the cart can fit your event.","Check your date",lead("Dessert+Carts"))}
 <section class="wrap media-section">{section_head("FROM INSTAGRAM","See the carts in action")}
-{instagram_photos([("1-1","Chantilly’s build-your-own cheesecake cart"),("1-2","Chantilly’s live knafeh cart"),("1-3","Chantilly’s coffee and cookie cart")])}
+{instagram_photos([("1-1","Chantilly’s build-your-own cheesecake cart"),("1-3","Chantilly’s coffee and cookie cart")])}
 {reels([2,3])}</section>
 ''')
 
