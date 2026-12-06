@@ -56,7 +56,7 @@ def cards(items):
 
 def gallery(numbers):
     return '<div class="gallery">' + ''.join(
-        f'<figure>{image(n)}</figure>' if posts[n-1][0].startswith("reel/") else
+        f'<figure>{image(n)}</figure>' if isinstance(n, tuple) or posts[n-1][0].startswith("reel/") else
         f'<a href="{ig}/{posts[n-1][0]}/" target="_blank" rel="noopener">{image(n)}<span>View post</span></a>'
         for n in numbers
     ) + '</div>'
@@ -114,8 +114,8 @@ save("Halal desserts in Colombo", "/", "Cheesecakes, knafeh, interactive dessert
 <ul class="highlights"><li>Halal desserts</li><li>Interactive dessert carts</li><li>Wedding favors</li><li>Order on WhatsApp</li></ul>
 <section class="wrap collection">{section_head("THE CHANTILLY MENU", "What are you craving?", "From cheesecake jars to knafeh for the table.")}
 {cards([(5,"Cheesecakes & desserts","Explore jars, cakes and treats to share.","See desserts","/desserts/"),(("live-knafeh-closeup","Knafeh squares finished with pistachios and rose petals"),"Live Knafeh Cart","Bring a live dessert cart to your celebration.","Explore carts","/dessert-carts/"),(8,"Wedding favors","Give your guests something sweet to take home.","Explore weddings","/weddings/")])}</section>
-{feature(("chantilly-11","Close-up of a knafeh slice topped with pistachios and rose petals"),"DESSERT CARTS","A dessert worth gathering around.","Give guests a front-row seat as dessert is served. Tell us about your venue, date and guest count to plan a cart for your celebration.","Plan a dessert cart",lead("Dessert+Carts"),"dark")}
-<section class="wrap moments">{section_head("FROM OUR INSTAGRAM","A closer look at Chantilly","See the cakes, carts and celebrations behind the menu.")}{gallery([4,7,9,6,10,12])}<div class="actions">{button("Follow @chantilly_desserts",ig+"/","outline")}</div></section>
+{feature(4,"DESSERT CARTS","A dessert worth gathering around.","Give guests a front-row seat as dessert is served. Tell us about your venue, date and guest count to plan a cart for your celebration.","Plan a dessert cart",lead("Dessert+Carts"),"dark")}
+<section class="wrap moments">{section_head("FROM OUR INSTAGRAM","A closer look at Chantilly","See the cakes, carts and celebrations behind the menu.")}{gallery([("instagram-4-2","Chantilly layer cake dusted with cocoa"),7,9,6,10,12])}<div class="actions">{button("Follow @chantilly_desserts",ig+"/","outline")}</div></section>
 <section class="closing"><h2>Something sweet for your plans?</h2><div class="actions">{button("Enquire on WhatsApp","/contact/#enquiry")}{button("Order on Uber Eats",uber,"outline")}</div></section>''')
 
 save("Desserts", "/desserts/", "Explore Chantilly’s knafeh, cheesecake jars, brownies and more.", f'''

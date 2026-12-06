@@ -174,3 +174,6 @@ footer{background:var(--dark);color:var(--paper);padding:2.8rem 5vw 1.2rem}
   .hero.cart-hero img{grid-column:1;grid-row:2;height:auto;aspect-ratio:1.15}
 }
 .card img[src="/assets/menu-tres-leches.webp"]{aspect-ratio:1.32;object-fit:scale-down;background:#eddbc2}
+@media(min-width:571px){
+  .feature.dark img{max-height:none}
+}
